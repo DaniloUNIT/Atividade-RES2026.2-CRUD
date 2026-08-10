@@ -23,16 +23,16 @@ DROP TABLE IF EXISTS `usuario`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `usuario` (
-  `idusuario` int NOT NULL AUTO_INCREMENT,
-  `nome` varchar(100) NOT NULL,
-  `email` varchar(100) DEFAULT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `cpf` varchar(14) NOT NULL,
+  `data_cadastro` datetime(6) NOT NULL,
+  `data_nascimento` date NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `nome` varchar(100) NOT NULL,
   `telefone` varchar(20) NOT NULL,
-  `data_nascimento` date DEFAULT NULL,
-  `data_cadastro` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`idusuario`),
-  UNIQUE KEY `cpf_UNIQUE` (`cpf`),
-  UNIQUE KEY `email_UNIQUE` (`email`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK692bsnqxa8m9fmx7m1yc6hsui` (`cpf`),
+  UNIQUE KEY `UK5171l57faosmj8myawaucatdw` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -45,4 +45,4 @@ CREATE TABLE `usuario` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-08-10 14:10:23
+-- Dump completed on 2026-08-10 15:21:04

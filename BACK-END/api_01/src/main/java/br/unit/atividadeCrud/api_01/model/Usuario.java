@@ -1,6 +1,5 @@
 package br.unit.atividadeCrud.api_01.model;
 
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -21,7 +20,6 @@ public class Usuario {
     @Column(nullable = false, length = 100)
     private String nome;
 
-
     @Email(message = "E-mail inválido")
     @Column(nullable = true, unique = true, length = 100)
     private String email;
@@ -39,9 +37,9 @@ public class Usuario {
     @Column(name = "data_nascimento", nullable = false)
     private LocalDate dataNascimento;
 
-    @Column(name = "data_cadastro", nullable = false, insertable = false, updatable = false)
+    // Correção: Removido o insertable = false para permitir que o @PrePersist grave a data no banco
+    @Column(name = "data_cadastro", nullable = false, updatable = false)
     private LocalDateTime dataCadastro;
-
 
     public Usuario() {
     }
@@ -50,7 +48,6 @@ public class Usuario {
     protected void onCreate() {
         this.dataCadastro = LocalDateTime.now();
     }
-
 
     public Long getId() {
         return id;
