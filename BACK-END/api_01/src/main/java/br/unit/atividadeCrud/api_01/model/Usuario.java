@@ -1,4 +1,4 @@
-package model;
+package br.unit.atividadeCrud.api_01.model;
 
 
 import jakarta.persistence.*;

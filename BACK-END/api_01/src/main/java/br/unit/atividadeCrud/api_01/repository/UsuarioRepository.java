@@ -1,6 +1,7 @@
-package repository;
+package br.unit.atividadeCrud.api_01.repository;
 
-import model.Usuario;
+
+import br.unit.atividadeCrud.api_01.model.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
